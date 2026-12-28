@@ -18,7 +18,7 @@
   "bugs": "https://github.com/ChurnRabbit/sdk/issues",
   "type": "module",
   "bin": {
-    "churnrabbit-mcp": "./dist/bin.js"
+    "churnrabbit-mcp": "dist/bin.js"
   },
   "exports": {
     ".": {
@@ -36,5 +36,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "scripts": {
+    "prepublishOnly": "cd ../.. && node scripts/build-packages.mjs"
   }
 }

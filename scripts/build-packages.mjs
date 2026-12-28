@@ -10,7 +10,7 @@ await Promise.all(Object.entries(all).map(async ([name, files]) => {
   const base = { entryPoints, bundle: true, packages: 'external', outdir: out, target: 'es2022', platform: name === 'react' || name === 'js' ? 'neutral' : 'node', jsx: 'automatic', logLevel: 'warning' }
   await Promise.all([
     build({ ...base, format: 'esm', splitting: true, banner: client }), name === 'mcp' ? null : build({ ...base, format: 'cjs', outExtension: { '.js': '.cjs' }, banner: client }),
-    run('npx', ['tsc', '--rootDir', `${dir}/src`, '--outDir', out, ...(await flags()), ...entryPoints]).catch((e) => { throw new Error(e.stdout || e.message) }),
+    run(process.execPath, ['node_modules/typescript/bin/tsc', '--rootDir', `${dir}/src`, '--outDir', out, ...(await flags()), ...entryPoints]).catch((e) => { throw new Error(e.stdout || e.message) }),
   ])
   // Each kind of import reads its own type files, with the ending in every address.
   for (const f of (await readdir(out)).filter((x) => x.endsWith('.d.ts'))) {

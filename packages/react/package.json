@@ -81,5 +81,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "scripts": {
+    "prepublishOnly": "cd ../.. && node scripts/build-packages.mjs"
   }
 }
