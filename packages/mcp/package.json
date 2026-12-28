@@ -1,0 +1,40 @@
+{
+  "name": "@churnrabbit/mcp",
+  "version": "0.1.2",
+  "description": "Connects AI tools on your computer to your ChurnRabbit.",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "churn",
+    "subscriptions",
+    "ai-tools"
+  ],
+  "homepage": "https://churnrabbit.com/docs/ai-tools",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChurnRabbit/sdk.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": "https://github.com/ChurnRabbit/sdk/issues",
+  "type": "module",
+  "bin": {
+    "churnrabbit-mcp": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

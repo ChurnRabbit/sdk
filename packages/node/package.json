@@ -1,0 +1,46 @@
+{
+  "name": "@churnrabbit/node",
+  "version": "0.1.2",
+  "description": "Session tokens, signatures and events for ChurnRabbit, from your server.",
+  "license": "MIT",
+  "keywords": [
+    "churn",
+    "cancel-flow",
+    "subscriptions",
+    "retention",
+    "stripe"
+  ],
+  "homepage": "https://churnrabbit.com/docs/packages",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChurnRabbit/sdk.git",
+    "directory": "packages/node"
+  },
+  "bugs": "https://github.com/ChurnRabbit/sdk/issues",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

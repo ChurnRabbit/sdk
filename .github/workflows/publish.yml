@@ -1,0 +1,28 @@
+# Puts one package on npm. No npm token is stored: npm trusts this workflow by its name.
+# On npm, open the package, then Settings, Trusted publisher: ChurnRabbit / sdk / publish.yml
+name: Publish
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Which package
+        required: true
+        type: choice
+        options: [js, node, react, mcp]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, registry-url: 'https://registry.npmjs.org' }
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm publish -w "@churnrabbit/$PACKAGE"
+        env:
+          PACKAGE: ${{ inputs.package }}
