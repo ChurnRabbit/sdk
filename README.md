@@ -17,7 +17,11 @@ Add a cancel flow to your app: ask why someone is leaving, offer something that 
 
 Most people need `node` on the server, and either `js` or `react` in the browser.
 
-The [packages guide](https://churnrabbit.com/docs/packages) has the install commands.
+```bash
+npm install @churnrabbit/node @churnrabbit/js
+```
+
+The [packages guide](https://churnrabbit.com/docs/packages) shows how to use each one.
 
 ## Try it without an account
 
