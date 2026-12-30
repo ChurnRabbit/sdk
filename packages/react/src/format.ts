@@ -41,3 +41,5 @@ export function decide(o: Input, m: CancelFlowMessages, locale?: string): OfferD
 export function taken(o: OfferDecision, result: Record<string, unknown> | undefined, reasonId?: string): AcceptedOffer { const { copy: _c, decisionId: _d, stackedOffer: _s, ...config } = o; return { ...config, ...(reasonId ? { reasonId } : {}), ...(result ? { result } : {}) } as AcceptedOffer }
 const kebab = (k: string) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)
 export const appearanceToStyle = (a?: Appearance) => Object.fromEntries(Object.entries(a?.variables ?? {}).filter(([, v]) => v).map(([k, v]) => [`--rk-${kebab(k)}`, v])) as Record<`--rk-${string}`, string>
+/** The day billing starts again. From December 31, two months is the last day of February, never March 3. */
+export const pauseEnds = (o: { interval?: string }, n: number, from = new Date()) => { const d = new Date(from), day = d.getDate(); if (o.interval === 'week') d.setDate(day + 7 * n); else { d.setMonth(d.getMonth() + n); if (d.getDate() !== day) d.setDate(0) } return d }

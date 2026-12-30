@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { cn, discountPhrase, formatDate, formatMinor, lessDiscount, planPrice, waits } from './format'
+import { cn, discountPhrase, formatDate, formatMinor, lessDiscount, planPrice, waits, pauseEnds } from './format'
 import { defaultMessages, formatMessage, formatPlural } from './messages'
 import type { BackButtonProps, CloseButtonProps, ConfirmStepProps, DiscountOffer, FeedbackStepProps, ModalProps, OfferDecision, OfferStepProps, PauseOffer, PlanChangeOffer, ReasonButtonProps, RebateOffer, RedirectOffer, SuccessStepProps, SurveyStepProps, TrialExtensionOffer } from './types'
 
@@ -71,10 +71,9 @@ function DiscountBody(p: OfferStepProps & { of: OfferDecision }) {
   return <>{phrase !== p.of.copy.headline && <p className={cn('rk-badge', p.classNames?.discountBadge)}>{phrase}</p>}{was > 0 && same && (o.percentOff || o.amountOff) ? <dl className={cn('rk-compare', p.classNames?.priceComparison)}><div><dt>{m.offer.now}</dt><dd><s>{formatMinor(was, item!.price.amount.currency, p.locale)}</s></dd></div><div className="rk-new"><dt>{m.offer.withOffer}</dt><dd>{formatMinor(lessDiscount(was, o), item!.price.amount.currency, p.locale)}</dd></div></dl> : null}</>
 }
 export const DefaultDiscountOffer = (p: OfferStepProps) => <Frame {...p}><DiscountBody {...p} of={p.offer} /></Frame>
-const later = (o: PauseOffer, n: number) => { const d = new Date(); if (o.interval === 'week') d.setDate(d.getDate() + 7 * n); else d.setMonth(d.getMonth() + n); return d }
 function PauseBody(p: OfferStepProps & { of: OfferDecision; months: number; onMonths: (n: number) => void }) {
   const m = words(p), o = p.of as unknown as PauseOffer, id = useId(), unit = o.interval === 'week' ? m.common.weeks : m.common.months
-  return <><fieldset className={cn('rk-months', p.classNames?.pauseSlider)}><legend>{m.offer.pauseLabel}</legend>{Array.from({ length: Math.max(1, o.months) }, (_, i) => i + 1).map((n) => <label key={n} className="rk-option"><input type="radio" name={id} checked={p.months === n} onChange={() => p.onMonths(n)} /><span>{formatPlural(unit, n, p.locale)}</span></label>)}</fieldset><p className="rk-fact" aria-live="polite">{formatMessage(m.offer.pauseEyebrow, { date: formatDate(later(o, p.months), p.locale) ?? '' })}</p></>
+  return <><fieldset className={cn('rk-months', p.classNames?.pauseSlider)}><legend>{m.offer.pauseLabel}</legend>{Array.from({ length: Math.max(1, o.months) }, (_, i) => i + 1).map((n) => <label key={n} className="rk-option"><input type="radio" name={id} checked={p.months === n} onChange={() => p.onMonths(n)} /><span>{formatPlural(unit, n, p.locale)}</span></label>)}</fieldset><p className="rk-fact" aria-live="polite">{formatMessage(m.offer.pauseEyebrow, { date: formatDate(pauseEnds(o, p.months), p.locale) ?? '' })}</p></>
 }
 export function DefaultPauseOffer(p: OfferStepProps) { const [months, set] = useState(1); return <Frame {...p} accept={() => void p.onAccept({ months })}><PauseBody {...p} of={p.offer} months={months} onMonths={set} /></Frame> }
 function PlanBody(p: OfferStepProps & { of: OfferDecision; plan: string | null; onPlan: (id: string) => void; off?: DiscountOffer }) {

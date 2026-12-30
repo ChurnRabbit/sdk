@@ -1,6 +1,6 @@
 {
   "name": "@churnrabbit/react",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "A cancel flow for React: ready to use, or fully your own.",
   "license": "MIT",
   "keywords": [
